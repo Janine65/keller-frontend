@@ -27,6 +27,12 @@ docker run -d -p 4300:4300 \
   janine65/keller-frontend
 ```
 
+## Sicherheitsheader
+
+Die Nginx-Images setzen für das Frontend CSP, Referrer-Policy, `X-Content-Type-Options` und `X-Frame-Options`. Die CSP erlaubt Skripte nur von derselben Origin und blockiert die Einbettung in Frames. Inline-CSS bleibt für Angular und PrimeNG erlaubt; neben der eigenen API ist nur der bestehende Foto-Upload-Endpunkt bei PrimeFaces als Verbindungsziel freigegeben.
+
+Nach dem Deployment die Header am öffentlichen HTTPS-Endpunkt mit `curl -I` oder Mozilla Observatory prüfen. HSTS und die HTTP-zu-HTTPS-Weiterleitung bleiben Aufgabe des vorgelagerten TLS-Proxys.
+
 ## Zusammenspiel mit dem Backend (docker compose)
 
 ```yaml

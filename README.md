@@ -40,6 +40,12 @@ nx run-many -t <target1> <target2> -p <proj1> <proj2>
 
 Targets can be defined in the `package.json` or `projects.json`. Learn more [in the docs](https://nx.dev/core-features/run-tasks).
 
+## Dependency audit
+
+Use pnpm 10 to apply the dependency overrides in `pnpm-workspace.yaml` when updating `pnpm-lock.yaml`. Run `pnpm audit` to check the resolved dependencies.
+
+The `tar` override applies only to Capacitor CLI 8.5.2, which still requests `tar` 7. Recheck the override when upgrading the CLI.
+
 ## Want better Editor Integration?
 
 Have a look at the [Nx Console extensions](https://nx.dev/nx-console). It provides autocomplete support, a UI for exploring and running tasks & generators, and more! Available for VSCode, IntelliJ and comes with a LSP for Vim users.
