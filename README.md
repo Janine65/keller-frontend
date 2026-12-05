@@ -46,6 +46,20 @@ Use pnpm 10 to apply the dependency overrides in `pnpm-workspace.yaml` when upda
 
 The `tar` override applies only to Capacitor CLI 8.5.2, which still requests `tar` 7. Recheck the override when upgrading the CLI.
 
+## Docker image scan
+
+Install Trivy locally and make it available in `PATH`. `pnpm docker` scans both
+production images after building and before pushing; `pnpm docker:dev` scans
+both test images after building and before `postversion` starts them. Run
+`pnpm docker:scan` or `pnpm docker:scan:dev` to scan existing local images.
+Image names are read from the corresponding Compose configuration. JSON reports
+in `trivy_scans/` contain findings of all severities. CRITICAL vulnerabilities
+or scan errors stop the command; lower severity findings do not block it. Trivy
+normally updates its vulnerability database, so internet access is required.
+
+The frontend and backend images run as non-root users and include health checks.
+The backend check verifies that `/about` responds, not database connectivity.
+
 ## Want better Editor Integration?
 
 Have a look at the [Nx Console extensions](https://nx.dev/nx-console). It provides autocomplete support, a UI for exploring and running tasks & generators, and more! Available for VSCode, IntelliJ and comes with a LSP for Vim users.
