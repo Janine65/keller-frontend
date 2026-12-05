@@ -5,7 +5,7 @@ import { AuthService } from '@services/auth.service';
 import { BackendService } from '@services/backend.service';
 import { MessageService } from 'primeng/api';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { FileUploadEvent, FileUpload } from 'primeng/fileupload';
+import { FileUploadHandlerEvent, FileUpload } from 'primeng/fileupload';
 import { Observable } from 'rxjs';
 import { Bind } from 'primeng/bind';
 import { RadioButton } from 'primeng/radiobutton';
@@ -207,29 +207,35 @@ export class ThingEditComponent {
     this.ref.close()
   }
 
-  loadPhoto(event: FileUploadEvent) {
+  loadPhoto(event: FileUploadHandlerEvent) {
     const reader = new FileReader();
-    reader.onload = (e: any) => {
-        // Set image src
+    reader.onload = () => {
+        if (typeof reader.result !== 'string') {
+          this.messageService.add({closable: true, detail: 'Could not read photo', key: 'error', sticky: true, summary: 'Photo error'});
+          return;
+        }
         switch (this.thing.thing_type) {
           case 'alcoholic': {
-            this.alcoholic.photo = e.target.result;
+            this.alcoholic.photo = reader.result;
             break;
           }
           case 'nonalcoholic': {
-            this.nonalcoholic.photo = e.target.result;
+            this.nonalcoholic.photo = reader.result;
             break;
           }
           case 'food': {
-            this.food.photo = e.target.result;
+            this.food.photo = reader.result;
             break;
           }
           case 'nonfood': {
-            this.nonfood.photo = e.target.result;
+            this.nonfood.photo = reader.result;
             break;
           }
         }
     }
+    reader.onerror = () => {
+      this.messageService.add({closable: true, detail: 'Could not read photo', key: 'error', sticky: true, summary: 'Photo error'});
+    };
     reader.readAsDataURL(event.files[0]);
   }
 }

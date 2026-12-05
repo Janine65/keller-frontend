@@ -233,8 +233,8 @@
 </div>
 <p-toolbar>
   <button pButton (click)="onSave()">Save</button>
-  <p-fileupload mode="basic" name="pict[]" chooseIcon="pi pi-upload"
-    url="https://www.primefaces.org/cdn/api/upload.php" accept="image/*" maxFileSize="1000000000"
-    (onUpload)="loadPhoto($event)" [auto]="true" chooseLabel="Load Photo" />
+  <p-fileupload #photoUpload mode="basic" name="pict[]" chooseIcon="pi pi-upload"
+    accept="image/*" maxFileSize="1000000000" [customUpload]="true"
+    (uploadHandler)="loadPhoto($event); photoUpload.clear()" [auto]="true" chooseLabel="Load Photo" />
   <button pButton (click)="onCancel()">Cancel</button>
 </p-toolbar>
