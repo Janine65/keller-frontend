@@ -5,7 +5,7 @@
             <img src="assets/favicon.png" alt="Keller Organizer" class="mb-4 h-[50px] w-auto mx-auto rounded">
             <div class="text-surface-900 text-3xl font-medium mb-4">Welcome Back</div>
         </div>
-        <div>
+        <div [hidden]="stage !== 'credentials'">
             <label for="logon" class="block text-surface-900 font-medium mb-2">Login</label>
             <input id="logon" type="text" formControlName="login" required pInputText
                 class="w-full mb-4">
@@ -21,16 +21,52 @@
                 class="alert alert-danger">
                 Password is required
             </div>
+            <div #turnstileWidget></div>
+            @if (turnstileError) {
+                <p role="alert">{{ turnstileError }}</p>
+            }
+            <div class="mt-4">
+                <button pButton pRipple type="submit" [disabled]="loading || !token"
+                    class="p-button-primary p-button-outlined p-2 mr-6">
+                    Login
+                </button>
+                <button pButton pRipple type="button" [disabled]="loading" class="p-button-secondary p-button-outlined p-2"
+                    (click)="onReset()">
+                    Reset
+                </button>
+            </div>
         </div>
-        <div class="mt-4">
-            <button pButton pRipple type="submit" [disabled]="loading"
-                class="p-button-primary p-button-outlined p-2 mr-6">
-                Login
+        @if (stage === 'email') {
+            <p>Wir haben einen Bestätigungscode an deine E-Mail-Adresse gesendet.</p>
+        }
+        @if (stage === 'setup') {
+            <p>Richte dein Konto in deiner Authenticator-App mit diesem Schlüssel ein:</p>
+            <p><code>{{ secret }}</code></p>
+            <p>Gib anschliessend den sechsstelligen Code aus der App ein.</p>
+        }
+        @if (stage === 'totp') {
+            <p>Gib den Code aus deiner Authenticator-App oder einen Wiederherstellungscode ein.</p>
+        }
+        @if (stage === 'email' || stage === 'setup' || stage === 'totp') {
+            <label for="code">Bestätigungscode</label>
+            <input id="code" formControlName="code" pInputText autocomplete="one-time-code" class="w-full mb-4">
+            <button pButton pRipple type="submit" [disabled]="loading" class="p-button-primary p-button-outlined p-2 mr-6">
+                Bestätigen
             </button>
-            <button pButton pRipple type="reset" [disabled]="loading" class="p-button-secondary p-button-outlined p-2"
-                (click)="onReset()">
-                Reset
+            <button pButton pRipple type="button" [disabled]="loading" class="p-button-secondary p-button-outlined p-2" (click)="onReset()">
+                Abbrechen
             </button>
-        </div>
+        }
+        @if (stage === 'backup') {
+            <p>Speichere diese Wiederherstellungscodes sicher. Jeder Code kann nur einmal verwendet werden. Sie werden nicht erneut angezeigt.</p>
+            <ul>
+                @for (code of backupCodes; track code) {
+                    <li><code>{{ code }}</code></li>
+                }
+            </ul>
+            <button pButton pRipple type="button" class="p-button-primary p-button-outlined p-2" (click)="finish()">
+                Ich habe die Codes gespeichert
+            </button>
+        }
     </form>
 </div>

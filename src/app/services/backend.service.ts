@@ -8,6 +8,18 @@ import { Place, Placetype, Subplace } from '@models/places';
 import { Alcoholic, Food, Nonalcoholic, Nonfood, Object2Subplace } from '@models/things';
 import { User } from '@models/user';
 
+export interface LoginChallenge {
+  stage: 'email' | 'setup' | 'totp';
+  challenge: string;
+  secret?: string;
+}
+
+export interface LoginSuccess {
+  data: User;
+  cookie: string;
+  backup_codes: string[] | null;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -35,9 +47,21 @@ export class BackendService {
     return this.http.get<{}>(apiURL, { headers: this.header });
   }
 
-  doLogin(login: string, password: string): Observable<any> {
+  turnstileKey(): Observable<{ site_key: string }> {
+    return this.http.get<{ site_key: string }>(environment.apiUrl + '/auth/turnstile');
+  }
+
+  doLogin(login: string, password: string, turnstileToken: string): Observable<LoginChallenge | LoginSuccess> {
     const apiURL = environment.apiUrl + '/login';
-    return this.http.post<{}>(apiURL, { login: login, password: password }, { headers: this.header });
+    return this.http.post<LoginChallenge | LoginSuccess>(
+      apiURL, { login, password, turnstile_token: turnstileToken }, { headers: this.header },
+    );
+  }
+
+  verifyLogin(challenge: string, code: string): Observable<LoginChallenge | LoginSuccess> {
+    return this.http.post<LoginChallenge | LoginSuccess>(
+      environment.apiUrl + '/auth/verify', { challenge, code }, { headers: this.header },
+    );
   }
 
   doLogout(): Observable<any> {
