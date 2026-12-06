@@ -7,6 +7,7 @@ export class User {
     password!: string;
     name!: string;
     token = '';
+    is_active = true;
     userid: number | undefined;
     user: string | undefined;
 }

@@ -13,6 +13,7 @@
           <th  style="width:20%">Login</th>
           <th style="width:20%">Last updated </th>
           <th style="width:20%">Last User </th>
+          <th>Status</th>
           <th></th>
         </tr>
       </ng-template>
@@ -33,10 +34,14 @@
           <td>
             {{user.user}}
           </td>
+          <td>{{user.is_active ? 'Aktiv' : 'Deaktiviert'}}</td>
           <td>
             <div class="flex items-center justify-center gap-2">
-              <button pButton pRipple type="button" (click)="doDelete(user)"
-              class="p-button-rounded p-button-text"><i class="pi pi-trash" pButtonIcon></i></button>
+              <button pButton pRipple type="button" (click)="changeStatus(user, $event)"
+              [disabled]="isCurrentUser(user) || pendingUserIds.has(user.id)"
+              [attr.aria-label]="user.is_active ? 'Benutzer deaktivieren' : 'Benutzer aktivieren'"
+              [title]="isCurrentUser(user) ? 'Der angemeldete Benutzer kann nicht deaktiviert werden' : (user.is_active ? 'Benutzer deaktivieren' : 'Benutzer aktivieren')"
+              class="p-button-rounded p-button-text"><i [class]="user.is_active ? 'pi pi-user-minus' : 'pi pi-user-plus'" pButtonIcon></i></button>
             </div>
           </td>
         </tr>

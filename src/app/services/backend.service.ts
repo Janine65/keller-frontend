@@ -85,9 +85,11 @@ export class BackendService {
     return this.http.post<any>(apiURL, user, this.httpConfig)
   }
 
-  deleteUser(user: User): Observable<ReturnStruct> {
-    const apiURL = environment.apiUrl + '/users/' + user.id;
-    return this.http.delete<any>(apiURL, this.httpConfig)
+  updateUserStatus(userId: number, isActive: boolean): Observable<{ data: { id: number; is_active: boolean }; message: string }> {
+    const apiURL = environment.apiUrl + '/users/' + userId + '/status';
+    return this.http.put<{ data: { id: number; is_active: boolean }; message: string }>(
+      apiURL, { is_active: isActive }, this.httpConfig,
+    );
   }
 
   getPlaces(): Observable<ReturnStruct> {

@@ -1,8 +1,10 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { UserRegisterComponent } from '@components/user-register/user-register.component';
 import { User } from '@models/user';
 import { BackendService } from '@services/backend.service';
-import { MessageService } from 'primeng/api';
+import { AuthService } from '@services/auth.service';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { Bind } from 'primeng/bind';
 import { TableModule } from 'primeng/table';
@@ -21,10 +23,14 @@ import { StringDatePipe } from '../../shared/string-date.pipe';
 export class UserListComponent implements OnInit {
   private backendService = inject(BackendService);
   private dialogService = inject(DialogService);
+  private authService = inject(AuthService);
+  private confirmationService = inject(ConfirmationService);
+  private messageService = inject(MessageService);
 
 
   lUsers : User[] = [];
   selUser: User | undefined;
+  pendingUserIds = new Set<number>();
 
   isLoading = true;
 
@@ -44,16 +50,36 @@ export class UserListComponent implements OnInit {
       })
   }
 
-  doDelete(user: User) {
-    // TODO
-    this.selUser = user;
+  isCurrentUser(user: User): boolean {
+    return user.id === this.authService.userValue.id;
+  }
 
-    this.backendService.deleteUser(this.selUser).subscribe({
-      next: (result) => {
-        const ind = this.lUsers.findIndex(u => u.id == this.selUser!.id);
-        this.lUsers.splice(ind, 1);
-      }
-    })
+  changeStatus(user: User, event: Event): void {
+    if (user.id === undefined || this.pendingUserIds.has(user.id) || this.isCurrentUser(user)) return;
+    const userId = user.id;
+    const isActive = !user.is_active;
+    this.confirmationService.confirm({
+      target: event.currentTarget as EventTarget,
+      message: isActive ? 'Benutzer wieder aktivieren?' : 'Benutzer deaktivieren?',
+      icon: 'pi pi-question',
+      accept: () => {
+        this.pendingUserIds.add(userId);
+        this.backendService.updateUserStatus(userId, isActive).subscribe({
+          next: result => {
+            user.is_active = result.data.is_active;
+            this.pendingUserIds.delete(userId);
+          },
+          error: (error: unknown) => {
+            this.pendingUserIds.delete(userId);
+            const detail = error instanceof HttpErrorResponse && typeof error.error?.message === 'string'
+              ? error.error.message : 'Der Benutzerstatus konnte nicht geändert werden.';
+            this.messageService.add({
+              key: 'error', severity: 'error', summary: 'Benutzer', detail,
+            });
+          },
+        });
+      },
+    });
   }
 
   doRegister() {
