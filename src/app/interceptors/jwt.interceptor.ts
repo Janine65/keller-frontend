@@ -8,7 +8,6 @@ import { environment } from '@environments/environment';
 export class JwtInterceptor implements HttpInterceptor {
 
     intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-        // cookies are blocked cross-site in the iOS WebView -> send the JWT as Bearer header
         const isApiUrl = request.url.startsWith(environment.apiUrl);
         const userString = localStorage.getItem('login');
         if (isApiUrl && userString) {

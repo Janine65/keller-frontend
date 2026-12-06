@@ -10,9 +10,12 @@ Install pnpm with `npm install --global pnpm@12.26.0`; Node 26 does not bundle C
 Run Angular tests with `pnpm exec nx test keller-frontend --runInBand`;
 the separate image-scan tests use `node --test scripts/scan-images.test.mjs`.
 
-Capacitor 9.1.0 requires iOS 16 or newer and Xcode 27 or newer.
-The native app now uses the SwiftUI entry point. Run `pnpm app:build`
-before building in Xcode so native package references and web assets are synchronized.
+## iPhone home screen
+
+Open the deployed site in Safari, tap Share, and choose **Add to Home Screen**.
+The icon opens the site as a standalone web app. Sign in there separately if
+necessary; Safari and the home-screen app can have separate storage. An internet
+connection is required.
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 

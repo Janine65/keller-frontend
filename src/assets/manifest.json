@@ -1,0 +1,14 @@
+{
+  "name": "Keller Organisator",
+  "short_name": "Keller",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/assets/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
