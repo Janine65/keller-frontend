@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { environment } from '@environments/environment';
@@ -35,7 +35,15 @@ export class AuthService {
             this.cookieService.set('Authorization', userData.token, { expires: Number(token[2].replace('Max-Age=',''))} );
             this.isLoggedBehavor.next(true);
         
-          }
+          },
+          error: (error: unknown) => {
+            if (error instanceof HttpErrorResponse && (error.status === 401 || error.status === 404)) {
+              this.logout();
+              void this.router.navigate(['/user/login']);
+            } else {
+              throw error;
+            }
+          },
         })
     }
     this.apiUrl = environment.apiUrl

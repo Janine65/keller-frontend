@@ -6,7 +6,7 @@ export class User {
     email!: string;
     password!: string;
     name!: string;
-    token!: string;
+    token = '';
     userid: number | undefined;
     user: string | undefined;
 }
