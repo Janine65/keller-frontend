@@ -12,6 +12,7 @@ export interface LoginChallenge {
   stage: 'email' | 'setup' | 'totp';
   challenge: string;
   secret?: string;
+  uri?: string;
 }
 
 export interface LoginSuccess {

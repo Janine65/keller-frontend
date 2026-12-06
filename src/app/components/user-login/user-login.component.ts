@@ -10,6 +10,7 @@ import { InputText } from 'primeng/inputtext';
 import { Password } from 'primeng/password';
 import { ButtonDirective } from 'primeng/button';
 import { Ripple } from 'primeng/ripple';
+import qrcode from 'qrcode-generator';
 
 interface TurnstileApi {
   render(element: HTMLElement, options: {
@@ -49,6 +50,8 @@ export class UserLoginComponent implements OnInit, AfterViewInit, OnDestroy {
   token = '';
   turnstileError = '';
   secret = '';
+  qrCodeUrl = '';
+  qrCodeError = '';
   backupCodes: string[] = [];
   loading = false;
   loginForm: FormGroup = new FormGroup({});
@@ -134,10 +137,23 @@ export class UserLoginComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private async handleResult(result: LoginChallenge | LoginSuccess): Promise<void> {
+    this.qrCodeUrl = '';
+    this.qrCodeError = '';
     if ('stage' in result) {
       this.challenge = result.challenge;
       this.stage = result.stage;
       this.secret = result.secret ?? '';
+      if (result.stage === 'setup') {
+        try {
+          if (!result.uri) throw new Error('Missing authenticator URI');
+          const qr = qrcode(0, 'M');
+          qr.addData(result.uri);
+          qr.make();
+          this.qrCodeUrl = qr.createDataURL(4);
+        } catch {
+          this.qrCodeError = 'QR-Code konnte nicht erstellt werden. Bitte den Schlüssel manuell eingeben.';
+        }
+      }
     } else if (result.backup_codes?.length) {
       this.pendingLogin = result;
       this.backupCodes = result.backup_codes;
@@ -155,12 +171,17 @@ export class UserLoginComponent implements OnInit, AfterViewInit, OnDestroy {
     await this.authService.login(result.data);
     this.pendingLogin = undefined;
     this.backupCodes = [];
+    this.secret = '';
+    this.qrCodeUrl = '';
+    this.qrCodeError = '';
     await this.router.navigate(['/']);
   }
 
   onReset(): void {
     this.challenge = '';
     this.secret = '';
+    this.qrCodeUrl = '';
+    this.qrCodeError = '';
     this.loginForm.reset({ login: '', password: '', code: '' });
     this.stage = 'credentials';
     this.resetTurnstile();

@@ -53,6 +53,7 @@
     "ngx-cookie-service": "^22.0.0",
     "primeicons": "^7.0.0",
     "primeng": "^22.1.2",
+    "qrcode-generator": "2.0.4",
     "rxjs": "~7.8.1",
     "tailwindcss-primeui": "^0.6.1",
     "tslib": "2.6.2",

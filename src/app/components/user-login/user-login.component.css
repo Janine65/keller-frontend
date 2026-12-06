@@ -2,4 +2,64 @@
 .p-password > .p-password.p-inputwrapper {
     width: 100% !important;
   }
+
+  .mfa-panel {
+      padding: 1.25rem;
+      border: 2px solid var(--p-primary-color);
+      border-radius: .75rem;
+      color: var(--p-text-color);
+      font-size: 1.2rem;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+  }
+  .mfa-panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+  }
+  .mfa-panel p { margin: 0 0 1rem; }
+  .mfa-panel label {
+      display: block;
+      margin-bottom: .5rem;
+      font-weight: 700;
+  }
+  .mfa-panel code { font-size: 1.2rem; overflow-wrap: anywhere; }
+  .mfa-panel li { margin-bottom: .75rem; }
+  .mfa-secret {
+      padding: .75rem;
+      border: 1px solid var(--p-content-border-color);
+      border-radius: .75rem;
+      background: var(--p-content-background);
+      font-weight: 700;
+  }
+  .mfa-code {
+      min-height: 3.5rem;
+      padding: .75rem 1rem;
+      border-width: 2px;
+      font-size: 1.5rem;
+      letter-spacing: .1em;
+  }
+  .mfa-qr {
+      display: block;
+      width: 256px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 1rem;
+      background: white;
+      image-rendering: pixelated;
+  }
+  .mfa-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.25rem;
+  }
+  .mfa-actions button {
+      min-height: 3rem;
+      max-width: 100%;
+      padding: .75rem 1rem;
+      font-size: 1.15rem;
+      overflow-wrap: anywhere;
+  }
 }
