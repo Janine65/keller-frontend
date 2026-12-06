@@ -1,6 +1,7 @@
 /* eslint-disable */
 export default {
   displayName: 'keller-frontend',
+  testMatch: ['<rootDir>/src/**/*.spec.ts'],
   preset: './jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   coverageDirectory: '../../coverage/apps/keller-frontend',

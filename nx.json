@@ -22,8 +22,7 @@
       "cache": true,
       "inputs": [
         "default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore"
+        "{workspaceRoot}/eslint.config.mjs"
       ]
     }
   },
@@ -39,7 +38,7 @@
       "{workspaceRoot}/jest.config.[jt]s",
       "{workspaceRoot}/src/test-setup.[jt]s",
       "{workspaceRoot}/test-setup.[jt]s",
-      "{workspaceRoot}/.eslintrc.json"
+      "{workspaceRoot}/eslint.config.mjs"
     ],
     "sharedGlobals": []
   },
@@ -64,12 +63,6 @@
     },
     "@schematics/angular:service": {
       "type": "service"
-    },
-    "@nx/angular:scam": {
-      "type": "component"
-    },
-    "@nx/angular:scam-directive": {
-      "type": "directive"
     },
     "@nx/angular:guard": {
       "typeSeparator": "."
@@ -102,5 +95,16 @@
       "typeSeparator": "."
     }
   },
-  "neverConnectToCloud": true
+  "neverConnectToCloud": true,
+  "affected": {
+    "legacy": true
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      }
+    }
+  ]
 }

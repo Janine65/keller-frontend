@@ -112,6 +112,9 @@
         "development": {
           "buildTarget": "keller-frontend:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "extract-i18n": {
@@ -121,19 +124,18 @@
       }
     },
     "lint": {
-      "executor": "@nx/linter:eslint",
+      "executor": "@angular-eslint/builder:lint",
       "outputs": [
         "{options.outputFile}"
       ],
       "options": {
         "lintFilePatterns": [
-          "**/*.ts",
-          "**/*.html"
+          "src/**/*.ts",
+          "src/**/*.html"
         ]
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
       "outputs": [
         "{workspaceRoot}/coverage/{projectRoot}"
       ],
@@ -141,14 +143,12 @@
         "src/styles.css"
       ],
       "options": {
-        "jestConfig": "jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "tsconfig.spec.json"
+        "passWithNoTests": true
       },
       "configurations": {
         "ci": {
           "ci": true,
-          "codeCoverage": true
+          "coverage": true
         }
       }
     }
